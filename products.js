@@ -6,6 +6,66 @@ window.AK_DATA = {
  },
  "products": [
   {
+   "id": "pmx2alvrp",
+   "name": "Alo Hoodie",
+   "category": "Other",
+   "desc": "",
+   "front": "up-pmx2alvrp-front-mx2alws5.jpg",
+   "back": "",
+   "sizes": "Ask in DM",
+   "soldOut": false,
+   "tag": "Best Seller",
+   "video": ""
+  },
+  {
+   "id": "pmx2akjyv",
+   "name": "White and Blue belts",
+   "category": "Belts",
+   "desc": "",
+   "front": "up-pmx2akjyv-front-mx2aly9j.jpg",
+   "back": "up-pmx2akjyv-back-mx2alzk2.jpg",
+   "sizes": "Ask in DM",
+   "soldOut": false,
+   "tag": "Limited",
+   "video": ""
+  },
+  {
+   "id": "pmx2air3w",
+   "name": "Chrome White Long Sleeve",
+   "category": "Other",
+   "desc": "",
+   "front": "up-pmx2air3w-front-mx2am0ol.jpg",
+   "back": "up-pmx2air3w-back-mx2am1ve.jpg",
+   "sizes": "Ask in DM",
+   "soldOut": false,
+   "tag": "Hot",
+   "video": ""
+  },
+  {
+   "id": "pmx2a7qxt",
+   "name": "Chrome Long Sleeve Black Blue",
+   "category": "Other",
+   "desc": "",
+   "front": "up-pmx2a7qxt-front-mx2am3fk.jpg",
+   "back": "up-pmx2a7qxt-back-mx2am4st.jpg",
+   "sizes": "Ask in DM",
+   "soldOut": false,
+   "tag": "Hot",
+   "video": ""
+  },
+  {
+   "id": "pmx2a6xxg",
+   "name": "Chrome Black Long Sleeve",
+   "category": "Other",
+   "desc": "",
+   "front": "up-pmx2a6xxg-front-mx2am627.jpg",
+   "back": "up-pmx2a6xxg-back-mx2am7cm.jpg",
+   "sizes": "Ask in DM",
+   "soldOut": false,
+   "tag": "Hot",
+   "video": ""
+  },
+  {
    "id": "pmx27xuv8",
    "name": "Grey Hoodie",
    "category": "Other",
