@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050505">
+<title>AK Admin</title>
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Michroma&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+main{padding-bottom:150px}
+.list{display:grid;gap:10px;margin-top:16px;max-width:560px}
+.row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;animation:up .4s var(--ease) both}
+.row img{width:58px;height:72px;border-radius:9px;object-fit:cover}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .t small{color:var(--mute)}
+.row button{padding:8px;font-size:13px;font-weight:700}
+.drops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drop{margin:14px 0 0;aspect-ratio:3/4;border:1px dashed #ffffff50;border-radius:14px;display:grid;place-items:center;overflow:hidden;position:relative;text-align:center;cursor:pointer}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.drop input{display:none}
+.check{display:flex;gap:10px;align-items:center}.check input{width:20px;height:20px}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#080808ee;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar div{max-width:560px;margin:auto;display:flex;gap:10px}.bar .pill{flex:1}
+details{margin-top:14px;max-width:560px}summary{cursor:pointer;font-weight:700;padding:12px 0}
+.status{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html"><img src="mark.png" alt="AK"></a><a class="pill ghost" href="index.html">View shop</a></div></header>
+
+<main class="wrap">
+  <section id="login">
+    <h2>Admin</h2>
+    <p class="hint">Sign in with your GitHub key to publish changes to the live site.</p>
+    <form class="box" id="loginForm" style="margin-top:16px">
+      <label for="owner">GitHub username</label><input id="owner" autocapitalize="none" spellcheck="false">
+      <label for="repo">Repository name</label><input id="repo" autocapitalize="none" spellcheck="false">
+      <label for="token">GitHub key (token)</label><input id="token" type="password" autocomplete="current-password">
+      <label class="check"><input type="checkbox" id="remember"> Stay signed in on this phone</label>
+      <div class="err" id="loginErr"></div>
+      <button class="pill block">Sign in</button><br><br>
+      <button type="button" class="pill ghost block" id="offline">Use without GitHub (download file)</button>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <section>
+      <h2>Products</h2>
+      <p class="status" id="status"></p><br>
+      <button class="pill" id="addBtn">+ Add product</button>
+      <div class="list" id="list"></div>
+    </section>
+    <section>
+      <details><summary>Shop text &amp; Instagram</summary>
+        <div class="box">
+          <label for="sIg">Instagram that receives DMs</label><input id="sIg" autocapitalize="none">
+          <label for="sHead">Headline</label><input id="sHead">
+          <label for="sSub">Subtitle</label><textarea id="sSub"></textarea>
+        </div>
+      </details>
+      <button class="pill ghost" id="discard">Discard unpublished changes</button><br><br>
+      <button class="pill ghost" id="logout">Sign out</button>
+    </section>
+    <div class="bar"><div><button class="pill ghost" id="preview">Preview</button><button class="pill" id="publish">Publish</button></div></div>
+  </div>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="shade" data-close></div>
+  <div class="panel"><button class="close" data-close aria-label="Close">×</button>
+    <form id="edit" novalidate>
+      <h2 id="editTitle"></h2>
+      <div class="drops">
+        <label class="drop"><span>+ Front photo<br><small>required</small></span><img id="imgFront" hidden alt=""><input type="file" accept="image/*" id="fFront"></label>
+        <label class="drop"><span>+ Back photo<br><small>for the flip</small></span><img id="imgBack" hidden alt=""><input type="file" accept="image/*" id="fBack"></label>
+      </div>
+      <button type="button" id="noBack" class="hint" style="padding:10px 0">Remove back photo</button>
+      <label for="pName">Name</label><input id="pName" maxlength="60">
+      <label for="pCat">Category</label><input id="pCat" list="cats" maxlength="24" placeholder="Tees, Jeans, Shorts…"><datalist id="cats"></datalist>
+      <label for="pSizes">Sizes available</label><input id="pSizes" maxlength="60" placeholder="S, M, L">
+      <label for="pDesc">Description</label><textarea id="pDesc" maxlength="400"></textarea>
+      <label class="check"><input type="checkbox" id="pSold"> Sold out</label>
+      <div class="err" id="editErr"></div>
+      <button class="pill block">Save product</button>
+    </form>
+  </div>
+</div>
+<div class="toast" role="status"></div>
+<script src="products.js"></script>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

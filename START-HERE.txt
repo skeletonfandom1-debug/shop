@@ -1,0 +1,30 @@
+AK CLOTHING - PUT IT ONLINE FREE (GitHub + Cloudflare Pages)
+
+1. Make a free account at github.com.
+2. Create a new repository called "shop".
+3. Unzip this folder. In the repository tap "uploading an existing file"
+   (or Add file > Upload files), select ALL the files, then Commit.
+4. Make a free account at cloudflare.com. Go to Workers & Pages > Create,
+   choose Pages, and connect your GitHub "shop" repository.
+5. Framework: None. Build command: leave empty. Output directory: /
+   Deploy. Your shop gets a free address ending in .pages.dev
+   Admin page: that address + /admin.html
+
+Why not GitHub Pages? GitHub's rules don't allow using it to run an
+online business or shop.
+
+MAKE YOUR ADMIN KEY (once)
+GitHub > Settings (your profile) > Developer settings >
+Personal access tokens > Fine-grained tokens > Generate new token
+ - Repository access: Only select repositories > shop
+ - Permissions: Contents = Read and write
+Copy the key and paste it into the admin page. Never share it.
+Keys expire; when yours does, make a new one.
+
+ADDING PRODUCTS
+Admin > + Add product > photos, name > Save > Publish.
+Changes show on the shop after a minute or two.
+
+NOT USING GITHUB? (drag-and-drop hosts)
+Upload the folder as it is. In admin choose "Use without GitHub",
+make changes, download products.js, replace the old one and re-upload.

@@ -1,0 +1,89 @@
+window.AK_DATA = {
+ "settings": {
+  "instagram": "rpesnt",
+  "headline": "Wear it loud.",
+  "sub": "Hand-picked streetwear. See something you like? DM to get the price."
+ },
+ "products": [
+  {
+   "id": "syrup-skull",
+   "name": "Syrup Skull Tee",
+   "category": "Tees",
+   "desc": "Black tee with a bolted skull graphic up front and a stacked purple varsity print on the back.",
+   "front": "syrup-front.jpg",
+   "back": "syrup-back.jpg",
+   "sizes": "Ask in DM",
+   "soldOut": false
+  },
+  {
+   "id": "iron-cross",
+   "name": "Iron Cross Washed Tee",
+   "category": "Tees",
+   "desc": "Washed charcoal tee with a small chest cross and an oversized Long Beach back print.",
+   "front": "cross-tee-front.jpg",
+   "back": "cross-tee-back.jpg",
+   "sizes": "Ask in DM",
+   "soldOut": false
+  },
+  {
+   "id": "leopard-cross",
+   "name": "Leopard Cross Denim",
+   "category": "Jeans",
+   "desc": "Off-white straight-leg denim covered in leopard and teal cross patches, front and back.",
+   "front": "leopard-front.jpg",
+   "back": "leopard-back.jpg",
+   "sizes": "Ask in DM",
+   "soldOut": false
+  },
+  {
+   "id": "midnight-cross",
+   "name": "Midnight Cross Denim",
+   "category": "Jeans",
+   "desc": "Black straight-leg denim with black and white cross patches and gothic back lettering.",
+   "front": "black-front.jpg",
+   "back": "black-back.jpg",
+   "sizes": "Ask in DM",
+   "soldOut": false
+  },
+  {
+   "id": "vintage-cross",
+   "name": "Vintage Wash Cross Denim",
+   "category": "Jeans",
+   "desc": "Faded blue denim with navy, black and white crosses, including oversized statement patches.",
+   "front": "blue-front.jpg",
+   "back": "blue-back.jpg",
+   "sizes": "Ask in DM",
+   "soldOut": false
+  },
+  {
+   "id": "red-ape",
+   "name": "Red Camo Ape Tee",
+   "category": "Tees",
+   "desc": "Clean white tee with a large red camo ape head graphic.",
+   "front": "ape-front.jpg",
+   "back": "",
+   "sizes": "Ask in DM",
+   "soldOut": false
+  },
+  {
+   "id": "teal-palm",
+   "name": "Teal Palm Tee",
+   "category": "Tees",
+   "desc": "Bright teal tee with a white palm graphic on the chest.",
+   "front": "palm-front.jpg",
+   "back": "",
+   "sizes": "Ask in DM",
+   "soldOut": false
+  },
+  {
+   "id": "orange-mesh",
+   "name": "Orange Mesh Shorts",
+   "category": "Shorts",
+   "desc": "Breathable orange mesh shorts with an elastic waist, side pockets and leg logo.",
+   "front": "shorts-front.jpg",
+   "back": "",
+   "sizes": "Ask in DM",
+   "soldOut": false
+  }
+ ]
+};
