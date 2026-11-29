@@ -1,6 +1,6 @@
 // Only someone holding a GitHub key with write access can change the live site.
-const clone = o => JSON.parse(JSON.stringify(o));
-let data = clone(window.AK_DATA), gh = null, liveSha = null, dirty = false, editing = null, imgs = {};
+const clone = o => structuredClone(o);
+let data = clone(window.AK_DATA), gh = null, liveSha = null, dirty = false, editing = null, imgs = {}, video = '', videoObj = '';
 const previews = {}; // just-published photos, by file name
 const view = src => previews[src] || src;
 
@@ -54,12 +54,14 @@ async function save() {
 function render() {
   $('#status').textContent = dirty ? '● You have unpublished changes.' : 'Everything matches the live site.';
   $('#list').innerHTML = data.products.map((p, i) => `<div class="row" data-i="${i}" style="animation-delay:${i * 35}ms">
-    <img src="${esc(view(p.front))}" alt=""><div class="t"><b>${esc(p.name)}</b><small>${esc(p.category)}${p.back ? ' · front + back' : ' · front only'}${p.soldOut ? ' · SOLD OUT' : ''}</small></div>
+    <img src="${esc(view(p.front))}" alt=""><div class="t"><b>${esc(p.name)}</b><small>${esc(p.category)}${p.back ? ' · front + back' : ' · front only'}${p.video ? ' · video' : ''}${p.tag ? ' · ' + esc(p.tag) : ''}${p.soldOut ? ' · SOLD OUT' : ''}</small></div>
     <button data-a="up" aria-label="Move up">↑</button><button data-a="edit">Edit</button><button data-a="del" aria-label="Delete">✕</button></div>`).join('');
   $('#sIg').value = data.settings.instagram; $('#sHead').value = data.settings.headline; $('#sSub').value = data.settings.sub;
+  $('#sSnap').value = data.settings.snap ?? 'Akclothings';
 }
-[['sIg', 'instagram'], ['sHead', 'headline'], ['sSub', 'sub']].forEach(([id, key]) => $('#' + id).onchange = e => {
-  data.settings[key] = key === 'instagram' ? e.target.value.replace(/[^\w.]/g, '') : e.target.value.trim(); save();
+[['sIg', 'instagram'], ['sHead', 'headline'], ['sSub', 'sub'], ['sSnap', 'snap']].forEach(([id, key]) => $('#' + id).onchange = e => {
+  data.settings[key] = key === 'instagram' ? e.target.value.replace(/[^\w.]/g, '')
+    : key === 'snap' ? e.target.value.replace(/[^\w.-]/g, '') : e.target.value.trim(); save();
 });
 $('#list').onclick = e => {
   const a = e.target.dataset.a; if (!a) return;
@@ -80,12 +82,31 @@ function openEdit(i) {
   $('#editTitle').textContent = i === null ? 'New product' : 'Edit product';
   $('#edit').reset(); $('#editErr').textContent = '';
   $('#pName').value = p.name || ''; $('#pCat').value = p.category || ''; $('#pSizes').value = p.sizes || '';
-  $('#pDesc').value = p.desc || ''; $('#pSold').checked = !!p.soldOut;
+  $('#pDesc').value = p.desc || ''; $('#pSold').checked = !!p.soldOut; $('#pTag').value = p.tag || '';
+  video = p.video || ''; showVideo();
   $('#cats').innerHTML = [...new Set(data.products.map(x => x.category))].map(c => `<option value="${esc(c)}">`).join('');
   imgs = {Front: p.front || '', Back: p.back || ''}; showImg('Front'); showImg('Back');
   $('#sheet').classList.add('open'); $('.panel').scrollTop = 0; document.body.style.overflow = 'hidden';
 }
-const closeEdit = () => { $('#sheet').classList.remove('open'); document.body.style.overflow = ''; };
+function showVideo() {
+  const v = $('#vidView');
+  if (videoObj) { URL.revokeObjectURL(videoObj); videoObj = ''; }
+  v.hidden = $('#noVideo').hidden = !video;
+  if (!video) { v.removeAttribute('src'); v.load(); return; }
+  v.src = video instanceof Blob ? (videoObj = URL.createObjectURL(video)) : (previews[video] || video);
+}
+$('#noVideo').onclick = () => { video = ''; $('#fVideo').value = ''; showVideo(); };
+$('#fVideo').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const problem = !gh ? 'Videos need you to be signed in with GitHub.'
+    : f.size > 20 * 1024 * 1024 ? 'That video is over 20 MB. Trim it or lower the quality.'
+    : !/\.(mp4|mov|m4v|webm)$/i.test(f.name) ? 'Use an MP4, MOV or WebM video.' : '';
+  $('#editErr').textContent = problem;
+  if (problem) return e.target.value = '';
+  video = f; showVideo();
+  if (/\.mov$/i.test(f.name)) $('#editErr').textContent = 'Heads up: MOV videos may not play on some phones. MP4 is safer.';
+};
+const closeEdit = () => { $('#vidView').pause(); $('#sheet').classList.remove('open'); document.body.style.overflow = ''; };
 $('#sheet').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeEdit(); });
 $('#addBtn').onclick = () => openEdit(null);
 $('#noBack').onclick = () => { imgs.Back = ''; $('#fBack').value = ''; showImg('Back'); };
@@ -113,18 +134,23 @@ $('#edit').onsubmit = e => {
   if (!name || !imgs.Front) return $('#editErr').textContent = 'Add a name and a front photo.';
   const p = {id: editing === null ? 'p' + Date.now().toString(36) : data.products[editing].id, name,
     category: $('#pCat').value.trim() || 'Other', desc: $('#pDesc').value.trim(), front: imgs.Front, back: imgs.Back,
-    sizes: $('#pSizes').value.trim() || 'Ask in DM', soldOut: $('#pSold').checked};
+    sizes: $('#pSizes').value.trim() || 'Ask in DM', soldOut: $('#pSold').checked, tag: $('#pTag').value, video};
   editing === null ? data.products.unshift(p) : data.products[editing] = p;
   closeEdit(); save(); toast('Saved. Publish to make it live.');
 };
 
 /* preview / publish */
 $('#preview').onclick = () => {
-  try { sessionStorage.setItem('ak-preview', JSON.stringify(data)); location.href = 'index.html?preview'; }
+  try {
+    const copyData = {...data, products: data.products.map(p => p.video instanceof Blob ? {...p, video: ''} : p)};
+    if (data.products.some(p => p.video instanceof Blob) && !confirm('New videos only show after publishing. Open preview?')) return;
+    sessionStorage.setItem('ak-preview', JSON.stringify(copyData)); location.href = 'index.html?preview';
+  }
   catch (e) { toast('Too many new photos to preview. Publish first.'); }
 };
 $('#publish').onclick = async () => {
   if (!gh) {
+    if (data.products.some(p => p.video instanceof Blob)) return alert('Sign in with GitHub to publish videos, or remove the new videos.');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([fileText(data)], {type: 'text/javascript'}));
     a.download = 'products.js'; a.click();
@@ -144,13 +170,24 @@ $('#publish').onclick = async () => {
       await api('/contents/' + name, {method: 'PUT', body: JSON.stringify({message: 'Add ' + name, content: p[side].split(',')[1]})});
       p[side] = name;
     }
+    for (const p of out.products) {
+      if (!(p.video instanceof Blob)) continue;
+      btn.textContent = 'Uploading video…';
+      const ext = (p.video.name?.split('.').pop() || 'mp4').toLowerCase();
+      const name = `up-${p.id}-video-${Date.now().toString(36)}.${ext}`;
+      const content = await new Promise((res, rej) => { const r = new FileReader();
+        r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(p.video); });
+      await api('/contents/' + name, {method: 'PUT', body: JSON.stringify({message: 'Add ' + name, content})});
+      p.video = name;
+    }
     btn.textContent = 'Publishing…';
     const r = await api('/contents/products.js', {method: 'PUT', body: JSON.stringify({message: 'Update shop', sha: live.sha, content: b64(fileText(out))})});
     // new photos stay as local copies on screen; the host needs a minute to serve the files
     liveSha = r.content.sha; dirty = false; await store('readwrite', s => s.delete('draft'));
-    data.products.forEach((p, i) => ['front', 'back'].forEach(side => {
-      if (p[side].startsWith('data:')) previews[out.products[i][side]] = p[side];
-    }));
+    data.products.forEach((p, i) => {
+      ['front', 'back'].forEach(side => { if (p[side].startsWith('data:')) previews[out.products[i][side]] = p[side]; });
+      if (p.video instanceof Blob) previews[out.products[i].video] = URL.createObjectURL(p.video);
+    });
     data = out; render(); toast('Published! Live in a minute or two.');
   } catch (e) { alert(e.message || 'Publish failed. Check your connection.'); }
   finally { btn.disabled = false; btn.textContent = 'Publish'; }

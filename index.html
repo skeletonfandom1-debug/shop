@@ -15,7 +15,8 @@
 <div class="loader"><img src="logo.png" alt=""></div>
 <header><div class="wrap">
   <a href="#"><img src="mark.png" alt="AK Clothing"></a>
-  <a class="pill ig" target="_blank" rel="noopener">DM <span class="handle"></span></a>
+  <div class="social"><a class="pill yellow snap snap-only" target="_blank" rel="noopener">Snap</a>
+  <a class="pill ig" target="_blank" rel="noopener">DM <span class="handle"></span></a></div>
 </div></header>
 
 <main class="wrap">
@@ -29,6 +30,12 @@
 <div class="strip"><div class="marquee" aria-hidden="true"><div id="marq"></div></div></div>
 
 <main class="wrap">
+  <section id="best" hidden>
+    <h2>★ Best sellers</h2>
+    <p class="hint">What everyone's asking for.</p>
+    <div class="rail" id="bestRow"></div>
+  </section>
+
   <section id="shop">
     <h2>The drop</h2>
     <p class="hint">Tap Flip to see the back. Tap a photo for details.</p>
@@ -40,8 +47,8 @@
     <h2>How to order</h2>
     <div class="steps">
       <div><b>01</b><span>Add your Instagram handle and what you want.</span></div>
-      <div><b>02</b><span>We copy your message for you and open the DM.</span></div>
-      <div><b>03</b><span>Paste, send, and <span class="handle"></span> replies with the price.</span></div>
+      <div><b>02</b><span>We copy your message for you. Pick Instagram or Snapchat.</span></div>
+      <div><b>03</b><span>Paste, send, and we reply with the price.</span></div>
     </div>
     <form class="box" id="form" novalidate>
       <label for="who">Your Instagram handle</label>
@@ -52,7 +59,7 @@
       <label for="size">Size</label>
       <input id="size" maxlength="40" placeholder="e.g. M, or waist 32">
       <div class="err" id="err" role="alert"></div>
-      <button class="pill block" type="submit">Create my DM</button>
+      <button class="pill block" type="submit">Create my message</button>
     </form>
   </section>
 </main>
@@ -60,6 +67,7 @@
 <footer>
   <img src="logo.png" alt="AK Clothing">
   <div>Prices by DM: <a class="ig" target="_blank" rel="noopener"><b class="handle"></b></a></div>
+  <div class="snap-only">Snapchat: <a class="snap" target="_blank" rel="noopener"><b class="snapname"></b></a></div>
   <a class="admin" href="admin.html">Admin</a>
 </footer>
 

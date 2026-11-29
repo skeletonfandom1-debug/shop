@@ -57,6 +57,7 @@ details{margin-top:14px;max-width:560px}summary{cursor:pointer;font-weight:700;p
       <details><summary>Shop text &amp; Instagram</summary>
         <div class="box">
           <label for="sIg">Instagram that receives DMs</label><input id="sIg" autocapitalize="none">
+          <label for="sSnap">Snapchat username</label><input id="sSnap" autocapitalize="none">
           <label for="sHead">Headline</label><input id="sHead">
           <label for="sSub">Subtitle</label><textarea id="sSub"></textarea>
         </div>
@@ -78,10 +79,17 @@ details{margin-top:14px;max-width:560px}summary{cursor:pointer;font-weight:700;p
         <label class="drop"><span>+ Back photo<br><small>for the flip</small></span><img id="imgBack" hidden alt=""><input type="file" accept="image/*" id="fBack"></label>
       </div>
       <button type="button" id="noBack" class="hint" style="padding:10px 0">Remove back photo</button>
+      <label>Video (optional, recommended)</label>
+      <video id="vidView" controls playsinline muted hidden style="width:100%;max-height:300px;border-radius:12px;background:#000;margin-bottom:8px"></video>
+      <input type="file" accept="video/mp4,video/quicktime,video/webm" id="fVideo">
+      <p class="hint" style="margin-top:6px">MP4 works best. Max 20 MB (a short clip).</p>
+      <button type="button" id="noVideo" class="hint" style="padding:8px 0" hidden>Remove video</button>
       <label for="pName">Name</label><input id="pName" maxlength="60">
       <label for="pCat">Category</label><input id="pCat" list="cats" maxlength="24" placeholder="Tees, Jeans, Shorts…"><datalist id="cats"></datalist>
       <label for="pSizes">Sizes available</label><input id="pSizes" maxlength="60" placeholder="S, M, L">
       <label for="pDesc">Description</label><textarea id="pDesc" maxlength="400"></textarea>
+      <label for="pTag">Badge</label>
+      <select id="pTag"><option value="">None</option><option value="Best Seller">★ Best Seller</option><option value="New">New</option><option value="Hot">Hot</option><option value="Limited">Limited</option></select>
       <label class="check"><input type="checkbox" id="pSold"> Sold out</label>
       <div class="err" id="editErr"></div>
       <button class="pill block">Save product</button>
