@@ -36,8 +36,10 @@ window.AK_DATA = {
    "desc": "Black tee with a bolted skull graphic up front and a stacked purple varsity print on the back.",
    "front": "syrup-front.jpg",
    "back": "syrup-back.jpg",
-   "sizes": "Ask in DM",
-   "soldOut": false
+   "sizes": "Ask in Dm",
+   "soldOut": false,
+   "tag": "",
+   "video": ""
   },
   {
    "id": "iron-cross",
