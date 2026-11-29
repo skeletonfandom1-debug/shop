@@ -10,12 +10,12 @@ window.AK_DATA = {
    "name": "Grey Hoodie",
    "category": "Other",
    "desc": "",
-   "front": "up-pmx27xuv8-front-mx28gxc7.jpg",
-   "back": "up-pmx27xuv8-back-mx28gz39.jpg",
+   "front": "up-pmx27xuv8-front-mx28va5q.jpg",
+   "back": "up-pmx27xuv8-back-mx28vbpu.jpg",
    "sizes": "Ask in DM",
    "soldOut": false,
    "tag": "Best Seller",
-   "video": "up-pmx27xuv8-video-mx28h0if.mov"
+   "video": "up-pmx27xuv8-video-mx28vcw9.mov"
   },
   {
    "id": "pmx27rw4o",
