@@ -6,6 +6,18 @@ window.AK_DATA = {
  },
  "products": [
   {
+   "id": "pmx27rw4o",
+   "name": "Quarter Zip",
+   "category": "Quarter Zip",
+   "desc": "",
+   "front": "up-pmx27rw4o-front-mx27wi14.jpg",
+   "back": "up-pmx27rw4o-back-mx27wjah.jpg",
+   "sizes": "Ask in DM",
+   "soldOut": false,
+   "tag": "",
+   "video": "up-pmx27rw4o-video-mx27wknv.mov"
+  },
+  {
    "id": "syrup-skull",
    "name": "Syrup Skull Tee",
    "category": "Tees",
