@@ -6,6 +6,18 @@ window.AK_DATA = {
  },
  "products": [
   {
+   "id": "pmx27xuv8",
+   "name": "Grey Hoodie",
+   "category": "Other",
+   "desc": "",
+   "front": "up-pmx27xuv8-front-mx27xwjw.jpg",
+   "back": "up-pmx27xuv8-back-mx27xxt7.jpg",
+   "sizes": "Ask in DM",
+   "soldOut": false,
+   "tag": "Best Seller",
+   "video": "up-pmx27xuv8-video-mx27xz4w.mov"
+  },
+  {
    "id": "pmx27rw4o",
    "name": "Quarter Zip",
    "category": "Quarter Zip",
@@ -14,7 +26,7 @@ window.AK_DATA = {
    "back": "up-pmx27rw4o-back-mx27wjah.jpg",
    "sizes": "Ask in DM",
    "soldOut": false,
-   "tag": "",
+   "tag": "Best Seller",
    "video": "up-pmx27rw4o-video-mx27wknv.mov"
   },
   {
